@@ -1,0 +1,977 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/Coveiro/coveiro.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/NPCs/ferrugem.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/NPCs/sineiro_tomas.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/Chefes/cavaleiro_enraizado.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/Chefes/carrasco.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/Chefes/rei_dobran.png" id="6"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/nino_corvo.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/mila.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/sineiro_tomas.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/ferrugem.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/afogado_lanceiro.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/afogado_estocador.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/sapo_espadachim.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/afogado_arqueiro.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/saqueadora_adaga.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/saqueadora_arqueira.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/besteiro.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/domador_lobo.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/esporeiro.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/rebento_facao.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/rebento_bruto.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/rebento_escudo.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Criaturas/carapaca.tscn" id="23"]
+
+[node name="Galeria" type="Node2D"]
+
+[node name="Fundo" type="ColorRect" parent="."]
+offset_left = -200
+offset_top = -200
+offset_right = 2500
+offset_bottom = 1400
+color = Color(0.2, 0.23, 0.2, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1150, 600)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Rotulo0" type="Label" parent="."]
+offset_left = 70
+offset_top = 46
+offset_right = 470
+offset_bottom = 86
+theme_override_font_sizes/font_size = 26
+text = "Coveiro (player)"
+
+[node name="Quadro1" type="Sprite2D" parent="."]
+position = Vector2(100, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 0
+
+[node name="Rotulo2" type="Label" parent="."]
+offset_left = 90
+offset_top = 176
+offset_right = 490
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "L"
+
+[node name="Quadro3" type="Sprite2D" parent="."]
+position = Vector2(175, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 1
+
+[node name="Rotulo4" type="Label" parent="."]
+offset_left = 165
+offset_top = 176
+offset_right = 565
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "SE"
+
+[node name="Quadro5" type="Sprite2D" parent="."]
+position = Vector2(250, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 2
+
+[node name="Rotulo6" type="Label" parent="."]
+offset_left = 240
+offset_top = 176
+offset_right = 640
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "S"
+
+[node name="Quadro7" type="Sprite2D" parent="."]
+position = Vector2(325, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 3
+
+[node name="Rotulo8" type="Label" parent="."]
+offset_left = 315
+offset_top = 176
+offset_right = 715
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "SO"
+
+[node name="Quadro9" type="Sprite2D" parent="."]
+position = Vector2(400, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 4
+
+[node name="Rotulo10" type="Label" parent="."]
+offset_left = 390
+offset_top = 176
+offset_right = 790
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "O"
+
+[node name="Quadro11" type="Sprite2D" parent="."]
+position = Vector2(475, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 5
+
+[node name="Rotulo12" type="Label" parent="."]
+offset_left = 465
+offset_top = 176
+offset_right = 865
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "NO"
+
+[node name="Quadro13" type="Sprite2D" parent="."]
+position = Vector2(550, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 6
+
+[node name="Rotulo14" type="Label" parent="."]
+offset_left = 540
+offset_top = 176
+offset_right = 940
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "N"
+
+[node name="Quadro15" type="Sprite2D" parent="."]
+position = Vector2(625, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("1")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 7
+
+[node name="Rotulo16" type="Label" parent="."]
+offset_left = 615
+offset_top = 176
+offset_right = 1015
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "NE"
+
+[node name="Rotulo17" type="Label" parent="."]
+offset_left = 750
+offset_top = 46
+offset_right = 1150
+offset_bottom = 86
+theme_override_font_sizes/font_size = 26
+text = "Ferrugem"
+
+[node name="Quadro18" type="Sprite2D" parent="."]
+position = Vector2(780, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 0
+
+[node name="Rotulo19" type="Label" parent="."]
+offset_left = 770
+offset_top = 176
+offset_right = 1170
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "L"
+
+[node name="Quadro20" type="Sprite2D" parent="."]
+position = Vector2(855, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 1
+
+[node name="Rotulo21" type="Label" parent="."]
+offset_left = 845
+offset_top = 176
+offset_right = 1245
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "SE"
+
+[node name="Quadro22" type="Sprite2D" parent="."]
+position = Vector2(930, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 2
+
+[node name="Rotulo23" type="Label" parent="."]
+offset_left = 920
+offset_top = 176
+offset_right = 1320
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "S"
+
+[node name="Quadro24" type="Sprite2D" parent="."]
+position = Vector2(1005, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 3
+
+[node name="Rotulo25" type="Label" parent="."]
+offset_left = 995
+offset_top = 176
+offset_right = 1395
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "SO"
+
+[node name="Quadro26" type="Sprite2D" parent="."]
+position = Vector2(1080, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 4
+
+[node name="Rotulo27" type="Label" parent="."]
+offset_left = 1070
+offset_top = 176
+offset_right = 1470
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "O"
+
+[node name="Quadro28" type="Sprite2D" parent="."]
+position = Vector2(1155, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 5
+
+[node name="Rotulo29" type="Label" parent="."]
+offset_left = 1145
+offset_top = 176
+offset_right = 1545
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "NO"
+
+[node name="Quadro30" type="Sprite2D" parent="."]
+position = Vector2(1230, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 6
+
+[node name="Rotulo31" type="Label" parent="."]
+offset_left = 1220
+offset_top = 176
+offset_right = 1620
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "N"
+
+[node name="Quadro32" type="Sprite2D" parent="."]
+position = Vector2(1305, 170)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+offset = Vector2(0, -15)
+hframes = 8
+frame = 7
+
+[node name="Rotulo33" type="Label" parent="."]
+offset_left = 1295
+offset_top = 176
+offset_right = 1695
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "NE"
+
+[node name="Rotulo34" type="Label" parent="."]
+offset_left = 1430
+offset_top = 50.8
+offset_right = 1830
+offset_bottom = 90.8
+theme_override_font_sizes/font_size = 26
+text = "Sineiro Tomas"
+
+[node name="Quadro35" type="Sprite2D" parent="."]
+position = Vector2(1460, 170)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3")
+offset = Vector2(0, -17.5)
+hframes = 4
+frame = 0
+
+[node name="Rotulo36" type="Label" parent="."]
+offset_left = 1450
+offset_top = 176
+offset_right = 1850
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "L"
+
+[node name="Quadro37" type="Sprite2D" parent="."]
+position = Vector2(1535, 170)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3")
+offset = Vector2(0, -17.5)
+hframes = 4
+frame = 1
+
+[node name="Rotulo38" type="Label" parent="."]
+offset_left = 1525
+offset_top = 176
+offset_right = 1925
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "S"
+
+[node name="Quadro39" type="Sprite2D" parent="."]
+position = Vector2(1610, 170)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3")
+offset = Vector2(0, -17.5)
+hframes = 4
+frame = 2
+
+[node name="Rotulo40" type="Label" parent="."]
+offset_left = 1600
+offset_top = 176
+offset_right = 2000
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "O"
+
+[node name="Quadro41" type="Sprite2D" parent="."]
+position = Vector2(1685, 170)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3")
+offset = Vector2(0, -17.5)
+hframes = 4
+frame = 3
+
+[node name="Rotulo42" type="Label" parent="."]
+offset_left = 1675
+offset_top = 176
+offset_right = 2075
+offset_bottom = 216
+theme_override_font_sizes/font_size = 26
+text = "N"
+
+[node name="Rotulo43" type="Label" parent="."]
+offset_left = 70
+offset_top = 282
+offset_right = 470
+offset_bottom = 322
+theme_override_font_sizes/font_size = 26
+text = "Cavaleiro Enraizado"
+
+[node name="Quadro44" type="Sprite2D" parent="."]
+position = Vector2(100, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 0
+
+[node name="Rotulo45" type="Label" parent="."]
+offset_left = 90
+offset_top = 476
+offset_right = 490
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "L"
+
+[node name="Quadro46" type="Sprite2D" parent="."]
+position = Vector2(230, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 1
+
+[node name="Rotulo47" type="Label" parent="."]
+offset_left = 220
+offset_top = 476
+offset_right = 620
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "SE"
+
+[node name="Quadro48" type="Sprite2D" parent="."]
+position = Vector2(360, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 2
+
+[node name="Rotulo49" type="Label" parent="."]
+offset_left = 350
+offset_top = 476
+offset_right = 750
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "S"
+
+[node name="Quadro50" type="Sprite2D" parent="."]
+position = Vector2(490, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 3
+
+[node name="Rotulo51" type="Label" parent="."]
+offset_left = 480
+offset_top = 476
+offset_right = 880
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "SO"
+
+[node name="Quadro52" type="Sprite2D" parent="."]
+position = Vector2(620, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 4
+
+[node name="Rotulo53" type="Label" parent="."]
+offset_left = 610
+offset_top = 476
+offset_right = 1010
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "O"
+
+[node name="Quadro54" type="Sprite2D" parent="."]
+position = Vector2(750, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 5
+
+[node name="Rotulo55" type="Label" parent="."]
+offset_left = 740
+offset_top = 476
+offset_right = 1140
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "NO"
+
+[node name="Quadro56" type="Sprite2D" parent="."]
+position = Vector2(880, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 6
+
+[node name="Rotulo57" type="Label" parent="."]
+offset_left = 870
+offset_top = 476
+offset_right = 1270
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "N"
+
+[node name="Quadro58" type="Sprite2D" parent="."]
+position = Vector2(1010, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 7
+
+[node name="Rotulo59" type="Label" parent="."]
+offset_left = 1000
+offset_top = 476
+offset_right = 1400
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "NE"
+
+[node name="Rotulo60" type="Label" parent="."]
+offset_left = 1150
+offset_top = 282
+offset_right = 1550
+offset_bottom = 322
+theme_override_font_sizes/font_size = 26
+text = "Carrasco"
+
+[node name="Quadro61" type="Sprite2D" parent="."]
+position = Vector2(1180, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 0
+
+[node name="Rotulo62" type="Label" parent="."]
+offset_left = 1170
+offset_top = 476
+offset_right = 1570
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "L"
+
+[node name="Quadro63" type="Sprite2D" parent="."]
+position = Vector2(1310, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 1
+
+[node name="Rotulo64" type="Label" parent="."]
+offset_left = 1300
+offset_top = 476
+offset_right = 1700
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "SE"
+
+[node name="Quadro65" type="Sprite2D" parent="."]
+position = Vector2(1440, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 2
+
+[node name="Rotulo66" type="Label" parent="."]
+offset_left = 1430
+offset_top = 476
+offset_right = 1830
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "S"
+
+[node name="Quadro67" type="Sprite2D" parent="."]
+position = Vector2(1570, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 3
+
+[node name="Rotulo68" type="Label" parent="."]
+offset_left = 1560
+offset_top = 476
+offset_right = 1960
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "SO"
+
+[node name="Quadro69" type="Sprite2D" parent="."]
+position = Vector2(1700, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 4
+
+[node name="Rotulo70" type="Label" parent="."]
+offset_left = 1690
+offset_top = 476
+offset_right = 2090
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "O"
+
+[node name="Quadro71" type="Sprite2D" parent="."]
+position = Vector2(1830, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 5
+
+[node name="Rotulo72" type="Label" parent="."]
+offset_left = 1820
+offset_top = 476
+offset_right = 2220
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "NO"
+
+[node name="Quadro73" type="Sprite2D" parent="."]
+position = Vector2(1960, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 6
+
+[node name="Rotulo74" type="Label" parent="."]
+offset_left = 1950
+offset_top = 476
+offset_right = 2350
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "N"
+
+[node name="Quadro75" type="Sprite2D" parent="."]
+position = Vector2(2090, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 7
+
+[node name="Rotulo76" type="Label" parent="."]
+offset_left = 2080
+offset_top = 476
+offset_right = 2480
+offset_bottom = 516
+theme_override_font_sizes/font_size = 26
+text = "NE"
+
+[node name="Rotulo77" type="Label" parent="."]
+offset_left = 70
+offset_top = 582
+offset_right = 470
+offset_bottom = 622
+theme_override_font_sizes/font_size = 26
+text = "Rei Dobran"
+
+[node name="Quadro78" type="Sprite2D" parent="."]
+position = Vector2(100, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 0
+
+[node name="Rotulo79" type="Label" parent="."]
+offset_left = 90
+offset_top = 776
+offset_right = 490
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "L"
+
+[node name="Quadro80" type="Sprite2D" parent="."]
+position = Vector2(230, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 1
+
+[node name="Rotulo81" type="Label" parent="."]
+offset_left = 220
+offset_top = 776
+offset_right = 620
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "SE"
+
+[node name="Quadro82" type="Sprite2D" parent="."]
+position = Vector2(360, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 2
+
+[node name="Rotulo83" type="Label" parent="."]
+offset_left = 350
+offset_top = 776
+offset_right = 750
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "S"
+
+[node name="Quadro84" type="Sprite2D" parent="."]
+position = Vector2(490, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 3
+
+[node name="Rotulo85" type="Label" parent="."]
+offset_left = 480
+offset_top = 776
+offset_right = 880
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "SO"
+
+[node name="Quadro86" type="Sprite2D" parent="."]
+position = Vector2(620, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 4
+
+[node name="Rotulo87" type="Label" parent="."]
+offset_left = 610
+offset_top = 776
+offset_right = 1010
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "O"
+
+[node name="Quadro88" type="Sprite2D" parent="."]
+position = Vector2(750, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 5
+
+[node name="Rotulo89" type="Label" parent="."]
+offset_left = 740
+offset_top = 776
+offset_right = 1140
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "NO"
+
+[node name="Quadro90" type="Sprite2D" parent="."]
+position = Vector2(880, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 6
+
+[node name="Rotulo91" type="Label" parent="."]
+offset_left = 870
+offset_top = 776
+offset_right = 1270
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "N"
+
+[node name="Quadro92" type="Sprite2D" parent="."]
+position = Vector2(1010, 770)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 7
+
+[node name="Rotulo93" type="Label" parent="."]
+offset_left = 1000
+offset_top = 776
+offset_right = 1400
+offset_bottom = 816
+theme_override_font_sizes/font_size = 26
+text = "NE"
+
+[node name="Inst94" parent="." instance=ExtResource("7")]
+position = Vector2(1250, 770)
+
+[node name="Rotulo95" type="Label" parent="."]
+offset_left = 1200
+offset_top = 780
+offset_right = 1600
+offset_bottom = 820
+theme_override_font_sizes/font_size = 26
+text = "Nino Corvo"
+
+[node name="Inst96" parent="." instance=ExtResource("8")]
+position = Vector2(1400, 770)
+
+[node name="Rotulo97" type="Label" parent="."]
+offset_left = 1350
+offset_top = 780
+offset_right = 1750
+offset_bottom = 820
+theme_override_font_sizes/font_size = 26
+text = "Mila"
+
+[node name="Inst98" parent="." instance=ExtResource("9")]
+position = Vector2(1550, 770)
+
+[node name="Rotulo99" type="Label" parent="."]
+offset_left = 1500
+offset_top = 780
+offset_right = 1900
+offset_bottom = 820
+theme_override_font_sizes/font_size = 26
+text = "Tomas"
+
+[node name="Inst100" parent="." instance=ExtResource("10")]
+position = Vector2(1700, 770)
+
+[node name="Rotulo101" type="Label" parent="."]
+offset_left = 1650
+offset_top = 780
+offset_right = 2050
+offset_bottom = 820
+theme_override_font_sizes/font_size = 26
+text = "Ferrugem"
+
+[node name="Inst102" parent="." instance=ExtResource("11")]
+position = Vector2(100, 1010)
+
+[node name="Rotulo103" type="Label" parent="."]
+offset_left = 50
+offset_top = 1020
+offset_right = 450
+offset_bottom = 1060
+theme_override_font_sizes/font_size = 26
+text = "afogado lanceiro"
+
+[node name="Inst104" parent="." instance=ExtResource("12")]
+position = Vector2(265, 1010)
+
+[node name="Rotulo105" type="Label" parent="."]
+offset_left = 215
+offset_top = 1064
+offset_right = 615
+offset_bottom = 1104
+theme_override_font_sizes/font_size = 26
+text = "afogado estocador"
+
+[node name="Inst106" parent="." instance=ExtResource("13")]
+position = Vector2(430, 1010)
+
+[node name="Rotulo107" type="Label" parent="."]
+offset_left = 380
+offset_top = 1020
+offset_right = 780
+offset_bottom = 1060
+theme_override_font_sizes/font_size = 26
+text = "sapo espadachim"
+
+[node name="Inst108" parent="." instance=ExtResource("14")]
+position = Vector2(595, 1010)
+
+[node name="Rotulo109" type="Label" parent="."]
+offset_left = 545
+offset_top = 1064
+offset_right = 945
+offset_bottom = 1104
+theme_override_font_sizes/font_size = 26
+text = "afogado arqueiro"
+
+[node name="Inst110" parent="." instance=ExtResource("15")]
+position = Vector2(760, 1010)
+
+[node name="Rotulo111" type="Label" parent="."]
+offset_left = 710
+offset_top = 1020
+offset_right = 1110
+offset_bottom = 1060
+theme_override_font_sizes/font_size = 26
+text = "saqueadora adaga"
+
+[node name="Inst112" parent="." instance=ExtResource("16")]
+position = Vector2(925, 1010)
+
+[node name="Rotulo113" type="Label" parent="."]
+offset_left = 875
+offset_top = 1064
+offset_right = 1275
+offset_bottom = 1104
+theme_override_font_sizes/font_size = 26
+text = "saqueadora arqueira"
+
+[node name="Inst114" parent="." instance=ExtResource("17")]
+position = Vector2(1090, 1010)
+
+[node name="Rotulo115" type="Label" parent="."]
+offset_left = 1040
+offset_top = 1020
+offset_right = 1440
+offset_bottom = 1060
+theme_override_font_sizes/font_size = 26
+text = "besteiro"
+
+[node name="Inst116" parent="." instance=ExtResource("18")]
+position = Vector2(1255, 1010)
+
+[node name="Rotulo117" type="Label" parent="."]
+offset_left = 1205
+offset_top = 1064
+offset_right = 1605
+offset_bottom = 1104
+theme_override_font_sizes/font_size = 26
+text = "domador lobo"
+
+[node name="Inst118" parent="." instance=ExtResource("19")]
+position = Vector2(1420, 1010)
+
+[node name="Rotulo119" type="Label" parent="."]
+offset_left = 1370
+offset_top = 1020
+offset_right = 1770
+offset_bottom = 1060
+theme_override_font_sizes/font_size = 26
+text = "esporeiro"
+
+[node name="Inst120" parent="." instance=ExtResource("20")]
+position = Vector2(1585, 1010)
+
+[node name="Rotulo121" type="Label" parent="."]
+offset_left = 1535
+offset_top = 1064
+offset_right = 1935
+offset_bottom = 1104
+theme_override_font_sizes/font_size = 26
+text = "rebento facao"
+
+[node name="Inst122" parent="." instance=ExtResource("21")]
+position = Vector2(1750, 1010)
+
+[node name="Rotulo123" type="Label" parent="."]
+offset_left = 1700
+offset_top = 1020
+offset_right = 2100
+offset_bottom = 1060
+theme_override_font_sizes/font_size = 26
+text = "rebento bruto"
+
+[node name="Inst124" parent="." instance=ExtResource("22")]
+position = Vector2(1915, 1010)
+
+[node name="Rotulo125" type="Label" parent="."]
+offset_left = 1865
+offset_top = 1064
+offset_right = 2265
+offset_bottom = 1104
+theme_override_font_sizes/font_size = 26
+text = "rebento escudo"
+
+[node name="Inst126" parent="." instance=ExtResource("23")]
+position = Vector2(2080, 1010)
+
+[node name="Rotulo127" type="Label" parent="."]
+offset_left = 2030
+offset_top = 1020
+offset_right = 2430
+offset_bottom = 1060
+theme_override_font_sizes/font_size = 26
+text = "carapaca"

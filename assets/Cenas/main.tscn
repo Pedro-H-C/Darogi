@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://assets/Scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://assets/Cenas/Mapa/clareira.tscn" id="3_mapa"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/sineiro_tomas.tscn" id="4_tomas"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/nino_corvo.tscn" id="5_nino"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/mila.tscn" id="6_mila"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/UI/caixa_dialogo.tscn" id="7_caixa"]
 
 [node name="Main" type="Node2D" unique_id=927629749]
 y_sort_enabled = true
@@ -15,3 +19,19 @@ color = Color(0.78, 0.8, 0.9, 1)
 
 [node name="Player" parent="." unique_id=1452343539 instance=ExtResource("2_player")]
 position = Vector2(990, 1180)
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SineiroTomas" parent="NPCs" instance=ExtResource("4_tomas")]
+position = Vector2(1240, 548)
+falas = Array[String](["...Quem está aí? Chegue mais perto. Meus olhos já viraram casca.", "Esse rosto... Não. Não pode ser. Eu toquei o sino no seu enterro, Coveiro.", "Ninguém mais fica deitado em Darogi. Desde o pacto do rei, a terra devolve os mortos.", "Olhe minhas pernas. Já são raiz. Mais uns dias e a Raiz leva o resto de mim.", "A pá da Ordem ficou comigo. Guardei esperando que alguém voltasse para usá-la.", "Só te peço uma coisa. Quando eu virar... não me deixe andar. Me ponha para dormir de verdade."])
+falas_depois = Array[String](["A Lanterna da Vigília ficou no posto da Ordem, na outra ruína, a sudoeste daqui.", "E lembre: quando eu virar, não hesite. Eu não vou ser mais eu."])
+
+[node name="NinoCorvo" parent="NPCs" instance=ExtResource("5_nino")]
+position = Vector2(1645, 1062)
+
+[node name="Mila" parent="NPCs" instance=ExtResource("6_mila")]
+position = Vector2(1520, 668)
+
+[node name="CaixaDialogo" parent="." instance=ExtResource("7_caixa")]

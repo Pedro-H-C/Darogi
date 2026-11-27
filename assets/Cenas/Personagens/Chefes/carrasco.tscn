@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/Chefes/carrasco.png" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/sombra.png" id="sombra"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pes"]
+radius = 18
+
+[sub_resource type="Animation" id="Animation_parado"]
+resource_name = "parado"
+length = 2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2, 2.04), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1"]
+_data = {
+&"parado": SubResource("Animation_parado")
+}
+
+[node name="Carrasco" type="CharacterBody2D"]
+motion_mode = 1
+
+[node name="Sombra" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("sombra")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("tex")
+offset = Vector2(0, -30)
+hframes = 8
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_pes")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1")
+}
+autoplay = &"parado"
+
