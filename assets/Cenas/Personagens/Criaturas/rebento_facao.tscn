@@ -44,6 +44,8 @@ radius = 7
 
 [node name="RebentoFacao" type="CharacterBody2D"]
 motion_mode = 1
+collision_layer = 4
+collision_mask = 3
 
 [node name="Sombra" type="Sprite2D" parent="."]
 scale = Vector2(1.25, 1.25)

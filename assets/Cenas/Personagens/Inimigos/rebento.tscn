@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/Scripts/inimigo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/Criaturas/rebento_facao.png" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/sombra.png" id="sombra"]
+[ext_resource type="Script" path="res://assets/Scripts/area_dano.gd" id="2_area"]
+[ext_resource type="Script" path="res://assets/Scripts/vida.gd" id="3_vida"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Efeitos/alerta.png" id="4_alerta"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Efeitos/cova.png" id="5_cova"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sepultar"]
+radius = 42
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("tex")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("tex")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("tex")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("tex")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pes"]
+radius = 7
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(22, 26)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_golpe"]
+radius = 13
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_visao"]
+radius = 150
+
+[node name="Rebento" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_script")
+memoria = Array[String](["Não lembro meu nome. Lembro do cheiro de pão numa casa com porta azul.", "Obrigado por não me deixar de pé."])
+
+[node name="Sombra" type="Sprite2D" parent="."]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("sombra")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1")
+animation = &"parado"
+autoplay = "parado"
+offset = Vector2(0, -8)
+
+[node name="Alerta" type="Sprite2D" parent="."]
+visible = false
+z_index = 10
+position = Vector2(0, -44)
+scale = Vector2(2, 2)
+texture = ExtResource("4_alerta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_pes")
+
+[node name="AreaDano" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_corpo")
+
+[node name="Golpe" type="Area2D" parent="."]
+position = Vector2(0, -12)
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Golpe"]
+position = Vector2(16, 0)
+shape = SubResource("CircleShape2D_golpe")
+disabled = true
+
+[node name="Visao" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visao"]
+shape = SubResource("CircleShape2D_visao")
+
+[node name="Vida" type="Node" parent="."]
+script = ExtResource("3_vida")
+maximo = 3
+
+[node name="AreaSepultar" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaSepultar"]
+shape = SubResource("CircleShape2D_sepultar")
+
+[node name="Aviso" type="Label" parent="."]
+visible = false
+z_index = 20
+offset_left = -70.0
+offset_top = -40.0
+offset_right = 70.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.95, 0.88, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "[E] Sepultar"
+horizontal_alignment = 1
+
+[node name="Cova" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("5_cova")
+offset = Vector2(0, -7)

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/Scripts/boneco_treino.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Testes/boneco_treino.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/sombra.png" id="3_sombra"]
+[ext_resource type="Script" path="res://assets/Scripts/area_dano.gd" id="4_area"]
+[ext_resource type="Script" path="res://assets/Scripts/vida.gd" id="5_vida"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pes"]
+radius = 6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(28, 48)
+
+[node name="BonecoTreino" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_sombra")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_tex")
+offset = Vector2(0, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_pes")
+
+[node name="AreaDano" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano"]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_corpo")
+
+[node name="Vida" type="Node" parent="."]
+script = ExtResource("5_vida")
+maximo = 4

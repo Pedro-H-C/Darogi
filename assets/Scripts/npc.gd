@@ -6,7 +6,7 @@ extends StaticBody2D
 ##   ├── Sombra (Sprite2D)
 ##   ├── Visual                   (Sprite2D com hframes OU AnimatedSprite2D)
 ##   ├── CollisionShape2D         (cápsula nos pés: o jogador esbarra nele)
-##   ├── Percepcao (Area2D)       (raio em que ele nota o jogador)
+##   ├── Percepcao (Area2D)       (raio em que ele nota o jogador e vira o rosto)
 ##   │   └── CollisionShape2D
 ##   ├── Aviso (Label)            ("[E] Conversar", escondido no começo)
 ##   └── AnimationPlayer          (opcional, com a animação "parado")
@@ -23,6 +23,22 @@ signal conversa_pedida(npc: Npc)
 @export var falas: Array[String] = []
 ## Falas das conversas seguintes. Vazio = repete as primeiras.
 @export var falas_depois: Array[String] = []
+## Tinta aplicada ao visual (ex.: Tomas mais doente, esverdeado).
+@export var cor: Color = Color.WHITE
+## Só dá para conversar a esta distância (a Percepção é maior: ele te olha antes).
+@export var distancia_conversa: float = 64.0
+
+@export_group("Ao conversar")
+## Flag marcada no fim da primeira conversa (ex.: "ganhou_pa").
+@export var flag_ao_conversar: String = ""
+## Aviso mostrado depois dessa primeira conversa (ex.: "Você recebeu a Pá").
+@export var mensagem_ao_conversar: Array[String] = []
+
+@export_group("Virar inimigo")
+## Se preenchido, depois da primeira conversa ele vira este inimigo (ex.: Tomas Brotado).
+@export var vira_inimigo: PackedScene = null
+## Últimas palavras, ditas enquanto se transforma.
+@export var falas_ao_virar: Array[String] = []
 
 # Node2D é o "pai comum" de Sprite2D e AnimatedSprite2D:
 # assim o mesmo script serve para os dois tipos de visual.
@@ -37,7 +53,13 @@ var ja_conversou: bool = false
 
 
 func _ready() -> void:
+	add_to_group("npcs")  # a Main procura todos os deste grupo
+	visual.modulate = cor
 	olhar_na_direcao(olhando_para)
+	# Se a flag desta conversa já existe (morreu e a fase recarregou),
+	# ele já conversou: vai direto para as "falas depois".
+	if flag_ao_conversar != "" and Historia.tem(flag_ao_conversar):
+		ja_conversou = true
 	# Sinais da Area2D: a engine avisa quando um corpo entra ou sai do raio.
 	# É como checar colliderect todo frame no Pygame, só que automático.
 	percepcao.body_entered.connect(_ao_perceber)
@@ -47,21 +69,26 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if alvo != null:
 		olhar_na_direcao(alvo.global_position - global_position)
+	aviso.visible = _pode_conversar()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if alvo == null or conversando or falas.is_empty():
+	if not _pode_conversar():
 		return
 	if event.is_action_pressed("interagir"):
 		get_viewport().set_input_as_handled()
 		conversa_pedida.emit(self)
 
 
+func _pode_conversar() -> bool:
+	return alvo != null and not conversando and not falas.is_empty() \
+		and global_position.distance_to(alvo.global_position) <= distancia_conversa
+
+
 ## Chamado pela Main quando a caixa abre. Devolve as falas certas
 ## (primeira conversa ou as seguintes).
 func comecar_conversa() -> Array[String]:
 	conversando = true
-	aviso.hide()
 	var resposta: Array[String] = falas
 	if ja_conversou and not falas_depois.is_empty():
 		resposta = falas_depois
@@ -72,7 +99,25 @@ func comecar_conversa() -> Array[String]:
 ## Chamado pela Main quando a caixa fecha.
 func terminar_conversa() -> void:
 	conversando = false
-	aviso.visible = alvo != null
+
+
+## true se ele deve virar inimigo agora (já conversou e tem para o que virar).
+func deve_virar_inimigo() -> bool:
+	return vira_inimigo != null and ja_conversou
+
+
+## Treme e fica esverdeado. Quem chama usa await e espera acabar.
+func convulsionar(duracao: float = 1.4) -> void:
+	conversando = true  # trava novas conversas durante a transformação
+	var tinta: Tween = create_tween()
+	tinta.tween_property(visual, "modulate", Color(0.55, 0.85, 0.45), duracao)
+	# Tremor: vai e volta para os lados várias vezes (set_loops repete o tween).
+	var vezes: int = int(duracao / 0.08)
+	var tremor: Tween = create_tween().set_loops(vezes)
+	tremor.tween_property(visual, "position:x", 2.0, 0.04)
+	tremor.tween_property(visual, "position:x", -2.0, 0.04)
+	await tinta.finished
+	visual.position.x = 0.0
 
 
 ## Troca o quadro (folha com direções) ou espelha o sprite (folha de um lado só).
@@ -94,11 +139,9 @@ func _ao_perceber(corpo: Node2D) -> void:
 	# A área também "vê" árvores e muros; só o Player interessa.
 	if corpo is Player:
 		alvo = corpo
-		aviso.visible = not falas.is_empty() and not conversando
 
 
 func _ao_perder(corpo: Node2D) -> void:
 	if corpo == alvo:
 		alvo = null
-		aviso.hide()
 		olhar_na_direcao(olhando_para)

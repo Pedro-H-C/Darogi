@@ -3,9 +3,30 @@
 [ext_resource type="Script" path="res://assets/Scripts/player.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/Coveiro/coveiro.png" id="2_tex"]
 [ext_resource type="Texture2D" path="res://assets/Imagens/Personagens/sombra.png" id="sombra"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Efeitos/arco_golpe.png" id="3_arco"]
+[ext_resource type="Script" path="res://assets/Scripts/area_dano.gd" id="4_area"]
+[ext_resource type="Script" path="res://assets/Scripts/vida.gd" id="5_vida"]
+
+[sub_resource type="Gradient" id="Gradient_luz"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_luz"]
+gradient = SubResource("Gradient_luz")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(24, 46)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pes"]
 radius = 9
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_golpe"]
+radius = 18
 
 [sub_resource type="Animation" id="Animation_parado"]
 resource_name = "parado"
@@ -65,13 +86,121 @@ tracks/1/keys = {
 "values": [Vector2(2, 2)]
 }
 
+[sub_resource type="Animation" id="Animation_atacar"]
+resource_name = "atacar"
+length = 0.28
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Golpe/Forma:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.17),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Golpe/Arco:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Golpe/Arco:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.14),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [-1.1, 0.9]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Golpe/Arco:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.3), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.2),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [Vector2(2.12, 1.9), Vector2(1.9, 2.1), Vector2(2, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.2),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cavar"]
+resource_name = "cavar"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, -1), Vector2(0, 4), Vector2(0, -1), Vector2(0, 4), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.14, 1.86), Vector2(1.96, 2.04), Vector2(2.14, 1.86), Vector2(1.96, 2.04), Vector2(2.14, 1.86), Vector2(2, 2)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1"]
 _data = {
 &"parado": SubResource("Animation_parado"),
-&"andar": SubResource("Animation_andar")
+&"andar": SubResource("Animation_andar"),
+&"atacar": SubResource("Animation_atacar"),
+&"cavar": SubResource("Animation_cavar")
 }
 
 [node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_script")
 
@@ -90,6 +219,51 @@ frame = 2
 position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_pes")
 
+[node name="Golpe" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 8
+collision_mask = 64
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Golpe"]
+position = Vector2(26, 0)
+shape = SubResource("CircleShape2D_golpe")
+disabled = true
+
+[node name="Arco" type="Sprite2D" parent="Golpe"]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("3_arco")
+centered = false
+offset = Vector2(0, -20)
+
+[node name="AreaDano" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano"]
+position = Vector2(0, -27)
+shape = SubResource("RectangleShape2D_corpo")
+
+[node name="Vida" type="Node" parent="."]
+script = ExtResource("5_vida")
+maximo = 5
+tempo_invulneravel = 1.0
+
+[node name="Luz" type="PointLight2D" parent="."]
+position = Vector2(0, -20)
+enabled = false
+color = Color(1, 0.78, 0.48, 1)
+energy = 0.55
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.6
+
+[node name="Recarga" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
 
@@ -98,4 +272,3 @@ libraries = {
 &"": SubResource("AnimationLibrary_1")
 }
 autoplay = &"parado"
-

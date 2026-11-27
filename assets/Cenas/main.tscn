@@ -1,37 +1,189 @@
 [gd_scene format=3 uid="uid://b5ygfl4m6j54e"]
 
-[ext_resource type="Script" path="res://assets/Scripts/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://assets/Cenas/Mapa/clareira.tscn" id="3_mapa"]
-[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/sineiro_tomas.tscn" id="4_tomas"]
-[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/nino_corvo.tscn" id="5_nino"]
-[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/mila.tscn" id="6_mila"]
-[ext_resource type="PackedScene" path="res://assets/Cenas/UI/caixa_dialogo.tscn" id="7_caixa"]
+[ext_resource type="Script" path="res://assets/Scripts/main.gd" id="1_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/player.tscn" id="2_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Mapa/clareira.tscn" id="3_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/sineiro_tomas.tscn" id="4_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/nino_corvo.tscn" id="5_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/NPCs/mila.tscn" id="6_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/UI/caixa_dialogo.tscn" id="7_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/UI/hud.tscn" id="8_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/UI/tela_preta.tscn" id="9_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Inimigos/rebento.tscn" id="10_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/Inimigos/tomas_brotado.tscn" id="11_r"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Objetos/interagivel.tscn" id="12_r"]
+[ext_resource type="Script" path="res://assets/Scripts/etapa.gd" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Objetos/bilhete.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Objetos/lanterna.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Objetos/diario.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Objetos/boneca.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Objetos/covinha.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://assets/Imagens/Efeitos/cova.png" id="19_r"]
 
 [node name="Main" type="Node2D" unique_id=927629749]
 y_sort_enabled = true
-script = ExtResource("1_main")
+script = ExtResource("1_r")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.78, 0.8, 0.9, 1)
+color = Color(0.7, 0.72, 0.85, 1)
 
-[node name="Clareira" parent="." instance=ExtResource("3_mapa")]
+[node name="Clareira" parent="." instance=ExtResource("3_r")]
 
-[node name="Player" parent="." unique_id=1452343539 instance=ExtResource("2_player")]
-position = Vector2(990, 1180)
+[node name="Player" parent="." unique_id=1452343539 instance=ExtResource("2_r")]
+position = Vector2(400, 450)
 
-[node name="NPCs" type="Node2D" parent="."]
+[node name="Capitulo" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="SineiroTomas" parent="NPCs" instance=ExtResource("4_tomas")]
-position = Vector2(1240, 548)
-falas = Array[String](["...Quem está aí? Chegue mais perto. Meus olhos já viraram casca.", "Esse rosto... Não. Não pode ser. Eu toquei o sino no seu enterro, Coveiro.", "Ninguém mais fica deitado em Darogi. Desde o pacto do rei, a terra devolve os mortos.", "Olhe minhas pernas. Já são raiz. Mais uns dias e a Raiz leva o resto de mim.", "A pá da Ordem ficou comigo. Guardei esperando que alguém voltasse para usá-la.", "Só te peço uma coisa. Quando eu virar... não me deixe andar. Me ponha para dormir de verdade."])
-falas_depois = Array[String](["A Lanterna da Vigília ficou no posto da Ordem, na outra ruína, a sudoeste daqui.", "E lembre: quando eu virar, não hesite. Eu não vou ser mais eu."])
+[node name="Inicio" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
 
-[node name="NinoCorvo" parent="NPCs" instance=ExtResource("5_nino")]
-position = Vector2(1645, 1062)
+[node name="Bilhete" parent="Capitulo/Inicio" instance=ExtResource("12_r")]
+position = Vector2(455, 452)
+textura = ExtResource("14_r")
+texto_aviso = "[E] Ler"
+nome_falante = "Bilhete da Ordem"
+flag_ao_usar = "leu_bilhete"
+falas = Array[String](["Se alguém da Ordem do Último Sono ainda anda:", "a pá está com o Sineiro Tomas, na encruzilhada a leste da capela."])
 
-[node name="Mila" parent="NPCs" instance=ExtResource("6_mila")]
+[node name="Diario" parent="Capitulo/Inicio" instance=ExtResource("12_r")]
+position = Vector2(335, 990)
+textura = ExtResource("16_r")
+texto_aviso = "[E] Ler"
+nome_falante = "Diário da família"
+flag_ao_usar = "leu_diario"
+falas = Array[String](["Dia 3. A Mila tossiu a noite toda. Enterramos ela ao lado do lago.", "Dia 4. Enterrei minha filha três vezes. Três vezes ela voltou para jantar.", "Dia 5. Vamos para o norte, para o Acampamento. Que a Vigília nos perdoe."])
+
+[node name="TomasAntes" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
+some_com = "pegou_lanterna"
+
+[node name="SineiroTomas" parent="Capitulo/TomasAntes" instance=ExtResource("4_r")]
+position = Vector2(620, 600)
+falas = Array[String](["...Quem está aí? Chegue mais perto. Meus olhos já viraram casca.", "Esse rosto... Não. Não pode ser. Eu toquei o sino no seu enterro, Coveiro.", "Ninguém mais fica deitado em Darogi. Desde o pacto do rei, a terra devolve os mortos.", "Olhe minhas pernas. Já são raiz. Mais uns dias e a Raiz leva o resto de mim.", "A pá da Ordem ficou comigo. Tome. Ela é sua agora.", "Os mortos que andam por aí... quando caírem, enterre. Só assim eles descansam.", "E vá buscar a Lanterna da Vigília. Ficou no posto da Ordem, atrás da ruína a sudoeste.", "Quando voltar, eu tenho um último pedido."])
+falas_depois = Array[String](["A Lanterna está atrás da ruína a sudoeste, perto da carroça.", "Vá. Eu espero... enquanto der."])
+flag_ao_conversar = "ganhou_pa"
+mensagem_ao_conversar = Array[String](["Você recebeu a PÁ DA ORDEM.", "J ou clique esquerdo: golpear.   E perto de um corpo caído: sepultar."])
+
+[node name="DepoisDaPa" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
+aparece_com = "ganhou_pa"
+
+[node name="RebentoRuina1" parent="Capitulo/DepoisDaPa" instance=ExtResource("10_r")]
+position = Vector2(250, 700)
+id = "rebento_ruina_1"
+memoria = Array[String](["Eu cortava lenha para a capela. Um dia, a lenha começou a cortar de volta."])
+
+[node name="RebentoRuina2" parent="Capitulo/DepoisDaPa" instance=ExtResource("10_r")]
+position = Vector2(400, 690)
+id = "rebento_ruina_2"
+memoria = Array[String](["Prometi à minha mãe que voltaria antes do inverno.", "Voltei. Ela não me reconheceu."])
+
+[node name="Lanterna" parent="Capitulo/DepoisDaPa" instance=ExtResource("12_r")]
+position = Vector2(180, 900)
+textura = ExtResource("15_r")
+texto_aviso = "[E] Pegar"
+flag_ao_usar = "pegou_lanterna"
+some_ao_usar = true
+falas = Array[String](["Você encontrou a LANTERNA DA VIGÍLIA.", "A chama ainda queima, fraca. Ela ilumina um pouco em volta de você."])
+
+[node name="Boneca" parent="Capitulo/DepoisDaPa" instance=ExtResource("12_r")]
+position = Vector2(1360, 812)
+textura = ExtResource("17_r")
+texto_aviso = "[E] Pegar"
+flag_ao_usar = "pegou_boneca"
+some_ao_usar = true
+falas = Array[String](["Uma boneca de pano, encharcada. Bordado na barriga: BIA."])
+
+[node name="Mila" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
+aparece_com = "ganhou_pa"
+some_com = "mila_descansou"
+
+[node name="Mila" parent="Capitulo/Mila" instance=ExtResource("6_r")]
 position = Vector2(1520, 668)
+falas = Array[String](["Moço... você é o homem da pá?", "Papai dizia que vocês faziam a gente dormir de verdade.", "Eu não consigo. A Bia caiu na água e ficou sozinha lá.", "Se você achar ela... põe ela pra dormir aqui, do meu lado?"])
+falas_depois = Array[String](["A Bia tem medo do escuro. Acha ela, por favor."])
 
-[node name="CaixaDialogo" parent="." instance=ExtResource("7_caixa")]
+[node name="Covinha" parent="Capitulo/Mila" instance=ExtResource("12_r")]
+position = Vector2(1625, 690)
+textura = ExtResource("18_r")
+texto_aviso = "[E] Sepultar"
+nome_falante = "Memória"
+requer_flag = "pegou_boneca"
+falas_sem_requisito = Array[String](["Uma covinha rasa, do tamanho de um brinquedo."])
+cavar_ao_usar = true
+some_ao_usar = true
+flag_ao_usar = "mila_descansou"
+falas = Array[String](["A boneca some na terra macia.", "Quando você olha de novo, a menina não está mais lá.", "Fica só um cheiro de pão, de uma casa com porta azul."])
+
+[node name="MilaDescansou" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
+aparece_com = "mila_descansou"
+
+[node name="CovaMila" type="Sprite2D" parent="Capitulo/MilaDescansou"]
+position = Vector2(1625, 690)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("19_r")
+offset = Vector2(0, -7)
+
+[node name="DepoisDaLanterna" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
+aparece_com = "pegou_lanterna"
+
+[node name="NinoCorvo" parent="Capitulo/DepoisDaLanterna" instance=ExtResource("5_r")]
+position = Vector2(110, 940)
+olhando_para = Vector2(1, 0)
+falas = Array[String](["Psst. Aqui.", "Os corvos me contaram de você. Disseram que você cheira a terra fresca.", "O velho do sino está piorando. Os corvos já estão em volta dele, esperando.", "Se for fazer o que ele pediu... vá logo."])
+falas_depois = Array[String](["Depois que terminar, siga a estrada para o norte.", "Tem gente acordada no Acampamento da Vigília. Gente viva, eu acho."])
+
+[node name="TomasPiorando" parent="Capitulo/DepoisDaLanterna" instance=ExtResource("4_r")]
+position = Vector2(620, 600)
+nome = "Sineiro Tomas"
+cor = Color(0.75, 0.92, 0.68, 1)
+falas = Array[String](["Você voltou... Achei que não daria tempo.", "A Lanterna. Que bom. Ela vai te guardar da Névoa.", "A Raiz chegou no meu peito, Coveiro. Já não sinto as mãos.", "Lembra do meu pedido? Quando eu virar... não me deixe andar.", "Me ponha para dormir de verdade."])
+vira_inimigo = ExtResource("11_r")
+falas_ao_virar = Array[String](["...ah. Está vindo.", "Sinto a Raiz subindo pelo peito... Coveiro, a pá. Agora!"])
+
+[node name="Emboscada" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
+aparece_com = "sepultado:tomas"
+flag_ao_limpar = "emboscada_limpa"
+
+[node name="RebentoEmboscada1" parent="Capitulo/Emboscada" instance=ExtResource("10_r")]
+position = Vector2(820, 260)
+id = "rebento_emboscada_1"
+
+[node name="RebentoEmboscada2" parent="Capitulo/Emboscada" instance=ExtResource("10_r")]
+position = Vector2(905, 225)
+id = "rebento_emboscada_2"
+
+[node name="RebentoEmboscada3" parent="Capitulo/Emboscada" instance=ExtResource("10_r")]
+position = Vector2(860, 165)
+id = "rebento_emboscada_3"
+
+[node name="Saida" type="Node2D" parent="Capitulo"]
+y_sort_enabled = true
+script = ExtResource("13_r")
+aparece_com = "emboscada_limpa"
+
+[node name="SaidaNorte" parent="Capitulo/Saida" instance=ExtResource("12_r")]
+position = Vector2(860, 50)
+automatico = true
+flag_ao_usar = "fim_capitulo_1"
+
+[node name="Inimigos" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CaixaDialogo" parent="." instance=ExtResource("7_r")]
+
+[node name="Hud" parent="." instance=ExtResource("8_r")]
+
+[node name="TelaPreta" parent="." instance=ExtResource("9_r")]

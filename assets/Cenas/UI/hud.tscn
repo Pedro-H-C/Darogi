@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/Scripts/hud.gd" id="1_script"]
+
+[node name="Hud" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_script")
+
+[node name="Margem" type="MarginContainer" parent="."]
+offset_right = 300.0
+offset_bottom = 60.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+
+[node name="Coracoes" type="HBoxContainer" parent="Margem"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 4
