@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Imagens/Mapa/objetos/lago_plantas.png" id="1_tex"]
+
+[node name="LagoPlantas" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -5
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-79, -47)
+
+[node name="Agua" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(65, 39, 23, 41, -65, 38, -68, 37, -72, 30, -72, -29, -67, -41, -66, -42, 40, -42, 65, -40, 70, -38, 72, -32, 73, -11, 74, 30, 71, 34, 70, 35)

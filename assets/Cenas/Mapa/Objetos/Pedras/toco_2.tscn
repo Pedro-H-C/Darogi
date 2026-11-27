@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Imagens/Mapa/objetos/toco_2.png" id="1_tex"]
+
+[node name="Toco2" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-36, -62)
+
+[node name="Colisao0" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-18, -34, -21, -22, -26, -21, -29, -16, -33, -15, -33, -12, -19, -9, -17, 0, -16, 0, 19, -1, 23, -4, 24, -9, 35, -12, 35, -15, 26, -25, 20, -25, 17, -34)

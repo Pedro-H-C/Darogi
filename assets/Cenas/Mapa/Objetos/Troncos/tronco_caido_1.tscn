@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Imagens/Mapa/objetos/tronco_caido_1.png" id="1_tex"]
+
+[node name="TroncoCaido1" type="StaticBody2D"]
+y_sort_enabled = true
+
+[node name="Fatia0" type="Sprite2D" parent="."]
+position = Vector2(-96, -30)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -37)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 70)
+
+[node name="Fatia1" type="Sprite2D" parent="."]
+position = Vector2(-72, -6)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -61)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 70)
+
+[node name="Fatia2" type="Sprite2D" parent="."]
+position = Vector2(-48, -7)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -60)
+region_enabled = true
+region_rect = Rect2(48, 0, 24, 70)
+
+[node name="Fatia3" type="Sprite2D" parent="."]
+position = Vector2(-24, -14)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -53)
+region_enabled = true
+region_rect = Rect2(72, 0, 24, 70)
+
+[node name="Fatia4" type="Sprite2D" parent="."]
+position = Vector2(0, -10)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -57)
+region_enabled = true
+region_rect = Rect2(96, 0, 24, 70)
+
+[node name="Fatia5" type="Sprite2D" parent="."]
+position = Vector2(24, -1)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -66)
+region_enabled = true
+region_rect = Rect2(120, 0, 24, 70)
+
+[node name="Fatia6" type="Sprite2D" parent="."]
+position = Vector2(48, 1)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -68)
+region_enabled = true
+region_rect = Rect2(144, 0, 24, 70)
+
+[node name="Fatia7" type="Sprite2D" parent="."]
+position = Vector2(72, 1)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(0, -68)
+region_enabled = true
+region_rect = Rect2(168, 0, 24, 70)
+
+[node name="Colisao0" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-95, -48.0, -89, -37.0, -67, -27.0, -61, -10.0, -54, -7.0, -46, -7.0, -34, -17.0, -26, -18.0, -10, -14.0, 3, -14.0, 13, -10.0, 35, -9.0, 44, -2.0, 58, -5.0, 68, 0.0, 75, 0.0, 79, -4.0, 81, -14.0, 89, -22.0, 89, -23.0, 79, -34.3, 68, -33.3, 58, -38.3, 44, -35.3, 35, -42.3, 15, -39.0, -3, -42.0, -14, -49.3, -32, -51.4, -44, -41.3, -54, -40.3, -60, -42.3, -68, -53.0, -84, -59.0, -92, -57.0, -95, -51.0)

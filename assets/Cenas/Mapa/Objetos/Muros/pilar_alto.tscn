@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Imagens/Mapa/objetos/pilar_alto.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Base0"]
+size = Vector2(45, 16)
+
+[node name="PilarAlto" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-24, -111)
+
+[node name="Colisao0" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -8)
+shape = SubResource("Base0")

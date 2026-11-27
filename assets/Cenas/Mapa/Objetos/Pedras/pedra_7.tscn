@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Imagens/Mapa/objetos/pedra_7.png" id="1_tex"]
+
+[node name="Pedra7" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-27, -41)
+
+[node name="Colisao0" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-25, -24, -26, -8, -23, -5, -13, -4, -10, -1, 4, 0, 19, 0, 26, -3, 26, -17, 21, -22, 15, -22, 14, -24)

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b5ygfl4m6j54e"]
+
+[ext_resource type="Script" path="res://assets/Scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Personagens/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://assets/Cenas/Mapa/clareira.tscn" id="3_mapa"]
+
+[node name="Main" type="Node2D" unique_id=927629749]
+y_sort_enabled = true
+script = ExtResource("1_main")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.78, 0.8, 0.9, 1)
+
+[node name="Clareira" parent="." instance=ExtResource("3_mapa")]
+
+[node name="Player" parent="." unique_id=1452343539 instance=ExtResource("2_player")]
+position = Vector2(990, 1180)
